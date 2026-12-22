@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مفاجأة رأس السنة 2027 - من محمود لـ داليا</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            roseGlow: '#ff4d88',
+            roseSoft: '#ff99bb',
+            xmasRed: '#e60039',
+            xmasBright: '#ff2a5f',
+            creamWhite: '#fff0f5',
+            sparkleGold: '#ffcc33',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: linear-gradient(145deg, #fff0f5 0%, #ffe0ec 35%, #ffd1e3 68%, #fff5f8 100%);
+      color: #4a0e24;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Fullscreen Background & Celebration Canvases */
+    #bg-canvas, #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #bg-canvas { z-index: 1; }
+    #celebration-canvas { z-index: 80; }
+
+    /* Swaying Christmas String Lights */
+    .string-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      z-index: 40;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .string-lights::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: -5%;
+      right: -5%;
+      height: 2px;
+      background: #c2185b;
+      opacity: 0.35;
+      border-radius: 50%;
+    }
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      margin-top: 8px;
+      transform-origin: top center;
+      animation: swayBulb 2.8s ease-in-out infinite alternate, glowPulse 1.6s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #ff2a5f; color: #ff2a5f; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffcc33; color: #ffcc33; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #ff4d88; color: #ff4d88; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #ffffff; color: #ff99bb; animation-delay: 1.2s; }
+
+    @keyframes swayBulb {
+      from { transform: rotate(-10deg); }
+      to { transform: rotate(10deg); }
+    }
+    @keyframes glowPulse {
+      from { box-shadow: 0 2px 8px currentColor, 0 0 14px currentColor; opacity: 0.85; }
+      to { box-shadow: 0 4px 18px currentColor, 0 0 26px currentColor; opacity: 1; }
+    }
+
+    /* Screens */
+    .stage {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      z-index: 10;
+    }
+    .stage.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Glossy White-Pink Glass Card */
+    .joy-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(255, 77, 136, 0.32);
+      box-shadow: 0 18px 45px rgba(230, 0, 57, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Pulsing Heart Lock */
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .heart-pulse {
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    /* Glossy PIN Button */
+    .pin-btn {
+      background: linear-gradient(145deg, #ffffff 0%, #ffe6ef 100%);
+      border: 2px solid rgba(255, 77, 136, 0.35);
+      color: #b80036;
+      box-shadow: 0 6px 14px rgba(255, 42, 95, 0.16), inset 0 2px 3px #ffffff;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pin-btn:hover {
+      background: linear-gradient(145deg, #ff4d88 0%, #e60039 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(230, 0, 57, 0.32);
+    }
+    .pin-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* Shake Error Animation */
+    @keyframes playfulShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px) rotate(-1deg); }
+      40% { transform: translateX(10px) rotate(1deg); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .shake {
+      animation: playfulShake 0.42s ease-in-out;
+    }
+
+    /* Floating Balloons */
+    @keyframes balloonFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .balloon-wrap {
+      animation: balloonFloat 3.2s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+    .balloon-wrap:hover {
+      transform: scale(1.08);
+    }
+    .balloon-wrap.popped {
+      transform: scale(1.45);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Scratch Card Canvas */
+    .scratch-container {
+      position: relative;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 2.5px dashed #ff4d88;
+      box-shadow: 0 10px 24px rgba(255, 77, 136, 0.18);
+      user-select: none;
+      touch-action: none;
+    }
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      z-index: 2;
+    }
+
+    /* Spin Button Pulse */
+    .btn-festive {
+      background: linear-gradient(120deg, #e60039 0%, #ff4d88 55%, #ff2a5f 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(230, 0, 57, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-festive:hover {
+      box-shadow: 0 14px 30px rgba(230, 0, 57, 0.45);
+    }
+    .btn-festive:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Snow/Hearts/Stars & Celebration Fireworks -->
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- Swaying Colorful Christmas String Lights -->
+  <div class="string-lights" aria-hidden="true">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div>
+    <div class="bulb hidden md:block"></div><div class="bulb hidden md:block"></div>
+  </div>
+
+  <!-- Mute / Unmute Floating Button -->
+  <button id="audio-toggle" type="button" aria-label="تشغيل أو كتم الصوت"
+          class="fixed top-12 left-4 z-50 w-11 h-11 rounded-full bg-white/90 border-2 border-roseGlow text-xmasRed flex items-center justify-center shadow-lg hover:scale-105 transition">
+    <i id="audio-icon" class="fa-solid fa-volume-high"></i>
+  </button>
+
+
+  <!-- ===============================================================
+       SCREEN 1: CHEERFUL GLOSSY LOCK SCREEN (PIN: 2027)
+       =============================================================== -->
+  <main id="screen-lock" class="stage active min-h-screen w-full items-center justify-center px-4 pt-16 pb-8">
+    <div id="lock-card" class="joy-card w-full max-w-sm rounded-[2.2rem] p-6 sm:p-7 text-center">
+
+      <!-- Cute Pulsing Heart Lock Icon -->
+      <div class="heart-pulse w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-xmasBright to-roseGlow flex items-center justify-center shadow-lg shadow-roseGlow/40 border-4 border-white">
+        <i class="fa-solid fa-heart text-white text-3xl relative">
+          <i class="fa-solid fa-lock text-[11px] text-xmasRed absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></i>
+        </i>
+      </div>
+
+      <h1 class="font-extrabold text-2xl sm:text-[1.6rem] text-xmasRed leading-snug mb-1">
+        داليا.. جاهزة لأحلى مفاجأة في 2027؟ 🎀✨
+      </h1>
+      <p class="text-sm font-semibold text-pink-900/80 mb-1">
+        دخّلي الباسورد السري عشان تفتحي الهدايا
+      </p>
+      <p class="text-xs font-bold text-roseGlow mb-4 bg-white/70 inline-block px-3 py-1 rounded-full border border-roseSoft">
+        💡 تلميح: السنة الجديدة 2027
+      </p>
+
+      <!-- 4 Heart/Dot PIN Indicators -->
+      <div class="flex justify-center gap-3.5 mb-2">
+        <div class="pin-dot w-4 h-4 rounded-full border-2 border-roseGlow bg-white transition-all duration-200"></div>
+        <div class="pin-dot w-4 h-4 rounded-full border-2 border-roseGlow bg-white transition-all duration-200"></div>
+        <div class="pin-dot w-4 h-4 rounded-full border-2 border-roseGlow bg-white transition-all duration-200"></div>
+        <div class="pin-dot w-4 h-4 rounded-full border-2 border-roseGlow bg-white transition-all duration-200"></div>
+      </div>
+
+      <p id="pin-msg" class="text-xs font-bold text-xmasRed min-h-[20px] mb-4"></p>
+
+      <!-- Round Pink/Red Glossy Keypad -->
+      <div class="grid grid-cols-3 gap-3 max-w-[250px] mx-auto" dir="ltr">
+        <button type="button" data-key="1" class="pin-btn h-14 w-14 rounded-full font-extrabold text-xl mx-auto">1</button>
+        <button type="button" data-key="2" class="pin-btn h-14 w-14 rounded-full font-extrabold text-xl mx-auto">2</button>
+        <button type="button" data-key="3" class="pin-btn h-14 w-14 rounded-full font-extrabold text-xl mx-auto">3</button>
+        <button type="button" data-key="4" class="pin-btn h-14 w-14 rounded-full font-extrabold text-xl mx-auto">4</button>
+        <button type="button" data-key="5" class="pin-btn h-14 w-14 rounded-full font-extrabold text-xl mx-auto">5</button>
+        <button type="button" data-key="6" class="pin-btn h-14 w-14 rounded-full font-extrabold text-xl mx-auto">6</button>
+        <button type="button" data-key="7" class="pin-btn h-14 w-14 rounded-full font-extrabold text-xl mx-auto">7</button>
+        <button type="button" data-key="8" class="pin-btn h-14 w-14 rounded-full font-extrabold text-xl mx-auto">8</button>
+        <button type="button" data-key="9" class="pin-btn h-14 w-14 rounded-full font-extrabold text-xl mx-auto">9</button>
+        <button type="button" data-action="clear" class="pin-btn h-14 w-14 rounded-full font-bold text-xs mx-auto">مسح</button>
+        <button type="button" data-key="0" class="pin-btn h-14 w-14 rounded-full font-extrabold text-xl mx-auto">0</button>
+        <button type="button" data-action="back" class="pin-btn h-14 w-14 rounded-full text-base mx-auto">
+          <i class="fa-solid fa-delete-left"></i>
+        </button>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ===============================================================
+       SCREEN 2: MAIN INTERACTIVE CELEBRATION HUB
+       =============================================================== -->
+  <section id="screen-hub" class="stage min-h-screen w-full flex-col items-center px-4 pt-16 pb-28">
+    <div class="w-full max-w-2xl flex flex-col gap-6">
+
+      <!-- HEADER + LIVE COUNTDOWN -->
+      <header class="joy-card rounded-[2rem] p-5 sm:p-6 text-center">
+        <span class="inline-block text-xs font-extrabold text-white bg-gradient-to-r from-xmasRed to-roseGlow px-4 py-1 rounded-full shadow mb-2">
+          من محمود لـ داليا • 2027 🎉
+        </span>
+        <h1 class="font-black text-2xl sm:text-4xl text-xmasRed leading-tight mb-4">
+          كل سنة وإنتِ منورة حياتي يا داليا ❤️
+        </h1>
+
+        <!-- Countdown Pill Boxes -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+          <div class="bg-gradient-to-b from-xmasRed to-xmasBright text-white rounded-2xl py-2.5 shadow-md border-2 border-sparkleGold/80">
+            <div id="cd-days" class="text-xl sm:text-2xl font-black">00</div>
+            <div class="text-[11px] font-bold text-amber-200">أيام</div>
+          </div>
+          <div class="bg-gradient-to-b from-xmasRed to-xmasBright text-white rounded-2xl py-2.5 shadow-md border-2 border-sparkleGold/80">
+            <div id="cd-hours" class="text-xl sm:text-2xl font-black">00</div>
+            <div class="text-[11px] font-bold text-amber-200">ساعات</div>
+          </div>
+          <div class="bg-gradient-to-b from-xmasRed to-xmasBright text-white rounded-2xl py-2.5 shadow-md border-2 border-sparkleGold/80">
+            <div id="cd-mins" class="text-xl sm:text-2xl font-black">00</div>
+            <div class="text-[11px] font-bold text-amber-200">دقايق</div>
+          </div>
+          <div class="bg-gradient-to-b from-sparkleGold to-amber-400 text-pink-950 rounded-2xl py-2.5 shadow-md border-2 border-white">
+            <div id="cd-secs" class="text-xl sm:text-2xl font-black">00</div>
+            <div class="text-[11px] font-bold">ثواني</div>
+          </div>
+        </div>
+      </header>
+
+
+      <!-- SECTION 1: POP THE BALLOONS -->
+      <div class="joy-card rounded-[2rem] p-5 sm:p-6 text-center">
+        <h2 class="font-extrabold text-xl sm:text-2xl text-xmasRed mb-1">
+          فرقعي البالونات واكتشفي كلامي ليكي 🎈
+        </h2>
+        <p id="balloon-status" class="text-xs font-bold text-roseGlow mb-4">
+          لسه فرقعتي 0 من 6 بالونات.. اضغطي عليهم!
+        </p>
+
+        <div id="balloons-grid" class="grid grid-cols-3 gap-3 sm:gap-5 justify-items-center mb-4">
+          <!-- Balloons injected via JS -->
+        </div>
+
+        <div id="balloon-message-box" class="hidden bg-white/95 border-2 border-roseSoft rounded-2xl p-4 shadow-md text-pink-950">
+          <p class="text-xs font-extrabold text-roseGlow mb-1">💌 رسالة مستخبية ليكي:</p>
+          <p id="balloon-message-text" class="text-sm sm:text-base font-bold leading-relaxed"></p>
+        </div>
+      </div>
+
+
+      <!-- SECTION 2: SPINNING DATE WHEEL -->
+      <div class="joy-card rounded-[2rem] p-5 sm:p-6 text-center">
+        <h2 class="font-extrabold text-xl sm:text-2xl text-xmasRed mb-1">
+          عجلة الحظ لأول ديت في 2027 🎡
+        </h2>
+        <p class="text-xs font-bold text-pink-900/75 mb-4">
+          لفي العجلة وشوفي أول خروجة لينا في السنة الجديدة هتكون فين!
+        </p>
+
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto mb-5 flex items-center justify-center">
+          <!-- Top Pointer Arrow -->
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-xmasRed text-3xl drop-shadow">
+            <i class="fa-solid fa-caret-down"></i>
+          </div>
+          <!-- Spinning Wheel Canvas -->
+          <canvas id="wheel-canvas" width="320" height="320" class="w-full h-full rounded-full shadow-xl border-4 border-white"></canvas>
+          <!-- Center Pin -->
+          <div class="absolute w-10 h-10 rounded-full bg-white border-4 border-xmasRed flex items-center justify-center shadow-md z-10 text-roseGlow">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+        </div>
+
+        <button id="spin-btn" type="button" class="btn-festive px-8 py-3.5 rounded-full font-extrabold text-base">
+          لفي العجلة! 🎲
+        </button>
+      </div>
+
+
+      <!-- SECTION 3: MAGIC SCRATCH-OFF CARDS -->
+      <div class="joy-card rounded-[2rem] p-5 sm:p-6 text-center">
+        <h2 class="font-extrabold text-xl sm:text-2xl text-xmasRed mb-1">
+          كروت الخدش السحرية 🎁
+        </h2>
+        <p class="text-xs font-bold text-pink-900/75 mb-4">
+          امسحي الطبقة الذهبي والبينك بصباعك أو الماوس عشان تكتشفي الكوبون!
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Scratch Card 1 -->
+          <div class="scratch-container h-32 bg-white flex flex-col items-center justify-center p-4">
+            <span class="text-[11px] font-extrabold text-roseGlow mb-1">كوبون VIP #1</span>
+            <p class="text-lg font-black text-xmasRed">أمنية مستجابة فوراً ✨</p>
+            <p class="text-[11px] font-bold text-pink-900/80">تطلبيها من محمود في أي وقت!</p>
+            <canvas id="scratch-1" class="scratch-canvas"></canvas>
+          </div>
+
+          <!-- Scratch Card 2 -->
+          <div class="scratch-container h-32 bg-white flex flex-col items-center justify-center p-4">
+            <span class="text-[11px] font-extrabold text-roseGlow mb-1">كوبون VIP #2</span>
+            <p class="text-lg font-black text-xmasRed">خروجة على ذوقك بالكامل 🎀</p>
+            <p class="text-[11px] font-bold text-pink-900/80">إنتي تختاري المكان وأنا عليا الباقي!</p>
+            <canvas id="scratch-2" class="scratch-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-xs font-bold text-pink-900/70 pb-4">
+        معمولة مخصوص لعيونك يا داليا • كل سنة وإنتِ حبيبتي ❤️
+      </p>
+    </div>
+  </section>
+
+
+  <!-- FLOATING CELEBRATION BUTTON -->
+  <button id="celebrate-fab" type="button"
+          class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 btn-festive px-7 py-3.5 rounded-full font-extrabold text-sm sm:text-base whitespace-nowrap flex items-center gap-2 border-2 border-white">
+    🎉 أطلقي الاحتفال!
+  </button>
+
+
+  <!-- WINNING DATE MODAL POPUP -->
+  <div id="win-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pink-950/60 backdrop-blur-sm">
+    <div class="bg-white border-4 border-roseGlow rounded-[2rem] p-6 max-w-sm w-full text-center shadow-2xl">
+      <div class="text-5xl mb-2">🎊❤️</div>
+      <h3 class="text-lg font-extrabold text-roseGlow mb-1">مبروووك! أول ديت في 2027 هو:</h3>
+      <p id="win-date-text" class="text-2xl font-black text-xmasRed mb-3"></p>
+      <p class="text-xs font-bold text-pink-900/80 mb-5">اتفقنا يا ست البنات.. مفيش هروب! 😉</p>
+      <button id="close-win-modal" type="button" class="btn-festive px-7 py-2.5 rounded-full font-bold text-sm">
+        أكيد موافقة 😍
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ===============================================================
+       JAVASCRIPT: AUDIO, SNOW/HEARTS, PIN, BALLOONS, WHEEL, SCRATCH
+       =============================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------
+         1. CHEERFUL WEB AUDIO SYNTHESIZER
+         ----------------------------------------------------------- */
+      let audioCtx = null;
+      let isMuted = false;
+
+      function getCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, type = 'sine', dur = 0.14, vol = 0.08) {
+        if (isMuted) return;
+        const ctx = getCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      }
+
+      function playFanfare() {
+        if (isMuted) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => playTone(f, 'triangle', 0.3, 0.09), i * 95);
+        });
+      }
+
+      function playPopSound() {
+        if (isMuted) return;
+        const ctx = getCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(120, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.13);
+      }
+
+      document.getElementById('audio-toggle').addEventListener('click', () => {
+        isMuted = !isMuted;
+        const icon = document.getElementById('audio-icon');
+        icon.className = isMuted ? 'fa-solid fa-volume-xmark opacity-50' : 'fa-solid fa-volume-high';
+        if (!isMuted) playTone(700, 'sine', 0.1, 0.06);
+      });
+
+      /* -----------------------------------------------------------
+         2. CONTINUOUS SNOW, HEARTS & GOLDEN STARS + FIREWORKS
+         ----------------------------------------------------------- */
+      const bgCanvas = document.getElementById('bg-canvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      const celCanvas = document.getElementById('celebration-canvas');
+      const celCtx = celCanvas.getContext('2d');
+
+      let bgItems = [];
+      let particles = [];
+      const partyColors = ['#ff2a5f', '#ff4d88', '#ffcc33', '#e60039', '#ffffff', '#ff99bb'];
+
+      function resizeCanvases() {
+        bgCanvas.width = celCanvas.width = window.innerWidth;
+        bgCanvas.height = celCanvas.height = window.innerHeight;
+      }
+
+      function initBgItems() {
+        bgItems = Array.from({ length: 55 }, () => {
+          const r = Math.random();
+          const kind = r < 0.55 ? 'snow' : r < 0.8 ? 'heart' : 'star';
+          return {
+            x: Math.random() * bgCanvas.width,
+            y: Math.random() * bgCanvas.height,
+            size: kind === 'snow' ? Math.random() * 3.5 + 1.8 : Math.random() * 10 + 10,
+            vy: kind === 'heart' ? -(Math.random() * 0.65 + 0.35) : (Math.random() * 0.85 + 0.35),
+            vx: (Math.random() - 0.5) * 0.45,
+            alpha: Math.random() * 0.45 + 0.3,
+            kind,
+          };
+        });
+      }
+
+      function drawBg() {
+        bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+        bgItems.forEach((p) => {
+          bgCtx.save();
+          bgCtx.globalAlpha = p.alpha;
+          if (p.kind === 'snow') {
+            bgCtx.fillStyle = '#ffffff';
+            bgCtx.beginPath();
+            bgCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            bgCtx.fill();
+          } else {
+            bgCtx.font = `${p.size}px Arial`;
+            bgCtx.textAlign = 'center';
+            bgCtx.fillText(p.kind === 'heart' ? '💖' : '✨', p.x, p.y);
+          }
+          bgCtx.restore();
+
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y > bgCanvas.height + 24) { p.y = -20; p.x = Math.random() * bgCanvas.width; }
+          if (p.y < -24) { p.y = bgCanvas.height + 20; p.x = Math.random() * bgCanvas.width; }
+        });
+        requestAnimationFrame(drawBg);
+      }
+
+      function burstConfetti(x, y, count = 45) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 7 + 2.5;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.5,
+            size: Math.random() * 6 + 3,
+            color: partyColors[Math.floor(Math.random() * partyColors.length)],
+            alpha: 1,
+            gravity: 0.14,
+            decay: Math.random() * 0.014 + 0.01,
+            isHeart: Math.random() > 0.72,
+          });
+        }
+      }
+
+      function drawCelebration() {
+        celCtx.clearRect(0, 0, celCanvas.width, celCanvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          celCtx.save();
+          celCtx.globalAlpha = p.alpha;
+          if (p.isHeart) {
+            celCtx.font = `${p.size * 2.2}px Arial`;
+            celCtx.fillText('❤️', p.x, p.y);
+          } else {
+            celCtx.fillStyle = p.color;
+            celCtx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+          }
+          celCtx.restore();
+        }
+        requestAnimationFrame(drawCelebration);
+      }
+
+      /* -----------------------------------------------------------
+         3. LOCK SCREEN KEYPAD LOGIC (PIN: 2027)
+         ----------------------------------------------------------- */
+      let pin = '';
+      const CORRECT_PIN = '2027';
+      const dots = document.querySelectorAll('.pin-dot');
+      const pinMsg = document.getElementById('pin-msg');
+      const lockCard = document.getElementById('lock-card');
+
+      function updateDots() {
+        dots.forEach((d, idx) => {
+          if (idx < pin.length) {
+            d.classList.add('bg-xmasRed', 'scale-125', 'border-xmasRed');
+            d.classList.remove('bg-white');
+          } else {
+            d.classList.remove('bg-xmasRed', 'scale-125', 'border-xmasRed');
+            d.classList.add('bg-white');
+          }
+        });
+      }
+
+      function checkPin() {
+        if (pin === CORRECT_PIN) {
+          pinMsg.textContent = 'أيوه كده يا قمر! 🎉';
+          playFanfare();
+          burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 75);
+          setTimeout(() => {
+            document.getElementById('screen-lock').classList.remove('active');
+            document.getElementById('screen-hub').classList.add('active');
+            document.getElementById('celebrate-fab').classList.remove('hidden');
+            initScratchCard('scratch-1', ['#ffcc33', '#ff99bb']);
+            initScratchCard('scratch-2', ['#ff4d88', '#ffcc33']);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }, 550);
+        } else {
+          pinMsg.textContent = 'لأ يا داليا ركزي.. الباسورد هو السنة الجديدة 2027! 😂';
+          playTone(190, 'sawtooth', 0.2, 0.06);
+          lockCard.classList.remove('shake');
+          void lockCard.offsetWidth;
+          lockCard.classList.add('shake');
+          setTimeout(() => {
+            pin = '';
+            updateDots();
+          }, 360);
+        }
+      }
+
+      document.querySelectorAll('.pin-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.key;
+          const action = btn.dataset.action;
+          if (key !== undefined && pin.length < 4) {
+            pin += key;
+            playTone(460 + Number(key) * 40, 'sine', 0.09, 0.07);
+            updateDots();
+            if (pin.length === 4) setTimeout(checkPin, 140);
+          } else if (action === 'clear') {
+            pin = '';
+            playTone(320, 'sine', 0.08, 0.05);
+            updateDots();
+          } else if (action === 'back') {
+            pin = pin.slice(0, -1);
+            playTone(360, 'sine', 0.08, 0.05);
+            updateDots();
+          }
+        });
+      });
+
+      /* -----------------------------------------------------------
+         4. COUNTDOWN TO JAN 1, 2027
+         ----------------------------------------------------------- */
+      function updateCountdown() {
+        const target = new Date('2027-01-01T00:00:00').getTime();
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+
+      /* -----------------------------------------------------------
+         5. SECTION 1: POP THE 6 BALLOONS
+         ----------------------------------------------------------- */
+      const balloonData = [
+        { color: '#e60039', msg: 'إنتِ أحلى حاجة حصلتلي في حياتي.. بجد مش كلام وخلاص! ❤️' },
+        { color: '#ff4d88', msg: 'ضحكتك دي هي السبب اللي بيخليني أكمّل يومي وأنا مبسوط 😍' },
+        { color: '#ff2a5f', msg: 'حتى وإنتِ بتتعصبي بتبقي قمر.. بس برضه بلاش تتعصبي 😂❤️' },
+        { color: '#ffcc33', msg: 'في 2027 بوعدك أكون دايماً سندك وأكتر حد بيفرح لنجاحك ✨' },
+        { color: '#ff6699', msg: 'شكراً إنك مستحملاني ودايماً موجودة في وقتي الحلو والوحش 🥹' },
+        { color: '#d90429', msg: 'بحبك النهاردة وبكرة وفي كل سنة جاية علينا سوا يا داليا 💍' },
+      ];
+      let poppedCount = 0;
+
+      function renderBalloons() {
+        const grid = document.getElementById('balloons-grid');
+        grid.innerHTML = balloonData.map((b, i) => `
+          <div class="balloon-wrap flex flex-col items-center" data-index="${i}" style="animation-delay: ${i * 0.25}s">
+            <svg viewBox="0 0 80 105" class="w-16 sm:w-20 h-auto drop-shadow-md">
+              <path d="M40 76 L40 102" stroke="#c2185b" stroke-width="2" fill="none"/>
+              <ellipse cx="40" cy="38" rx="30" ry="34" fill="${b.color}" />
+              <ellipse cx="29" cy="24" rx="7" ry="11" fill="rgba(255,255,255,0.4)" transform="rotate(-20 29 24)"/>
+              <polygon points="36,72 44,72 40,78" fill="${b.color}"/>
+            </svg>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.balloon-wrap').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            if (el.classList.contains('popped')) return;
+            const idx = Number(el.dataset.index);
+            el.classList.add('popped');
+            poppedCount++;
+            playPopSound();
+
+            const rect = el.getBoundingClientRect();
+            burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+
+            document.getElementById('balloon-status').textContent = `فرقعتي ${poppedCount} من 6 بالونات! 🎉`;
+            const box = document.getElementById('balloon-message-box');
+            box.classList.remove('hidden');
+            document.getElementById('balloon-message-text').textContent = balloonData[idx].msg;
+
+            if (poppedCount === 6) {
+              playFanfare();
+              document.getElementById('balloon-status').textContent = 'برافو! فتحتي كل البالونات يا ست البنات 💖';
+            }
+          });
+        });
+      }
+
+      /* -----------------------------------------------------------
+         6. SECTION 2: SPINNING DATE WHEEL (6 IDEAS)
+         ----------------------------------------------------------- */
+      const wheelSlices = [
+        { label: 'عشاء رومانسي', color: '#e60039' },
+        { label: 'فيلم وفشار', color: '#ff4d88' },
+        { label: 'قهوة وحلو', color: '#ffcc33' },
+        { label: 'بدون تليفونات', color: '#ff2a5f' },
+        { label: 'هدية سرية', color: '#ff80aa' },
+        { label: 'مشي بالليل', color: '#c2185b' },
+      ];
+      const wheelCanvas = document.getElementById('wheel-canvas');
+      const wCtx = wheelCanvas.getContext('2d');
+      let currentAngle = 0;
+      let isSpinning = false;
+
+      function drawWheel(angle = 0) {
+        const cx = 160, cy = 160, r = 152;
+        const arc = (Math.PI * 2) / wheelSlices.length;
+        wCtx.clearRect(0, 0, 320, 320);
+
+        wheelSlices.forEach((s, i) => {
+          const start = angle + i * arc;
+          wCtx.beginPath();
+          wCtx.moveTo(cx, cy);
+          wCtx.arc(cx, cy, r, start, start + arc);
+          wCtx.closePath();
+          wCtx.fillStyle = s.color;
+          wCtx.fill();
+          wCtx.lineWidth = 3;
+          wCtx.strokeStyle = '#ffffff';
+          wCtx.stroke();
+
+          wCtx.save();
+          wCtx.translate(cx, cy);
+          wCtx.rotate(start + arc / 2);
+          wCtx.textAlign = 'right';
+          wCtx.fillStyle = s.color === '#ffcc33' ? '#4a0e24' : '#ffffff';
+          wCtx.font = 'bold 16px Cairo, sans-serif';
+          wCtx.fillText(s.label, r - 18, 6);
+          wCtx.restore();
+        });
+      }
+
+      document.getElementById('spin-btn').addEventListener('click', () => {
+        if (isSpinning) return;
+        isSpinning = true;
+        const spinAmount = Math.PI * 2 * (5 + Math.random() * 3);
+        const startAngle = currentAngle;
+        const duration = 3600;
+        const startTime = performance.now();
+        let lastTick = 0;
+
+        function animateSpin(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          currentAngle = startAngle + spinAmount * easeOut;
+          drawWheel(currentAngle);
+
+          if (now - lastTick > 110 + progress * 140) {
+            playTone(620, 'triangle', 0.04, 0.035);
+            lastTick = now;
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(animateSpin);
+          } else {
+            isSpinning = false;
+            const arc = (Math.PI * 2) / wheelSlices.length;
+            const normalized = ((Math.PI * 1.5 - currentAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            const winIdx = Math.floor(normalized / arc) % wheelSlices.length;
+            const winner = wheelSlices[winIdx].label;
+
+            playFanfare();
+            burstConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 55);
+            document.getElementById('win-date-text').textContent = winner;
+            const modal = document.getElementById('win-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }
+        }
+        requestAnimationFrame(animateSpin);
+      });
+
+      document.getElementById('close-win-modal').addEventListener('click', () => {
+        const modal = document.getElementById('win-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      /* -----------------------------------------------------------
+         7. SECTION 3: INTERACTIVE SCRATCH-OFF CARDS
+         ----------------------------------------------------------- */
+      function initScratchCard(canvasId, gradColors) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width || 280;
+        canvas.height = rect.height || 128;
+
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, gradColors[0]);
+        grad.addColorStop(1, gradColors[1]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 17px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('امسحي هنا واكتشفي هديتك ✨', canvas.width / 2, canvas.height / 2 + 6);
+
+        let scratching = false;
+        function scratchAt(x, y) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        function getPos(e) {
+          const r = canvas.getBoundingClientRect();
+          const pt = e.touches ? e.touches[0] : e;
+          return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+        }
+
+        canvas.addEventListener('mousedown', (e) => { scratching = true; const p = getPos(e); scratchAt(p.x, p.y); });
+        canvas.addEventListener('mousemove', (e) => { if (!scratching) return; const p = getPos(e); scratchAt(p.x, p.y); });
+        window.addEventListener('mouseup', () => { scratching = false; });
+
+        canvas.addEventListener('touchstart', (e) => { scratching = true; const p = getPos(e); scratchAt(p.x, p.y); }, { passive: true });
+        canvas.addEventListener('touchmove', (e) => { if (!scratching) return; e.preventDefault(); const p = getPos(e); scratchAt(p.x, p.y); }, { passive: false });
+        window.addEventListener('touchend', () => { scratching = false; });
+      }
+
+      /* -----------------------------------------------------------
+         8. FLOATING CELEBRATION BUTTON
+         ----------------------------------------------------------- */
+      document.getElementById('celebrate-fab').addEventListener('click', () => {
+        playFanfare();
+        const w = celCanvas.width;
+        const h = celCanvas.height;
+        burstConfetti(w * 0.25, h * 0.3, 45);
+        setTimeout(() => burstConfetti(w * 0.75, h * 0.28, 45), 200);
+        setTimeout(() => burstConfetti(w * 0.5, h * 0.2, 60), 420);
+      });
+
+      /* -----------------------------------------------------------
+         9. INIT ON LOAD
+         ----------------------------------------------------------- */
+      window.addEventListener('resize', () => {
+        resizeCanvases();
+        initBgItems();
+      });
+
+      window.onload = function () {
+        resizeCanvases();
+        initBgItems();
+        drawBg();
+        drawCelebration();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        renderBalloons();
+        drawWheel(0);
+      };
+    })();
+  </script>
+</body>
+</html>
